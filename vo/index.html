@@ -431,8 +431,7 @@
             }
 
             @media (max-width: 599px) {
-                .work-grid,
-                .feature {
+                .work-group {
                     max-width: 440px;
                     margin-inline: auto;
                 }
@@ -449,8 +448,46 @@
                 }
             }
 
-            /* The vertical Short and the Mark Hamill feature side by side. The 16:9
-               and 9:16 media heights match when the columns are 256:81. */
+            /* Selected work is split by the kind of client looking. The ids are
+               links to send out (/vo/#explainers, /vo/#characters). */
+            .work-jumps {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+                margin-top: 1.1rem;
+            }
+            .work-jumps a {
+                border: 1px solid var(--accent);
+                border-radius: 100px;
+                padding: 0.55rem 1.1rem;
+                font-size: var(--fs-sm);
+                font-weight: 600;
+                line-height: 1.2;
+                text-decoration: none;
+                transition: background-color 0.15s var(--ease-out);
+            }
+            .work-jumps a:hover {
+                background: color-mix(in srgb, var(--accent) 12%, transparent);
+            }
+            .work-group {
+                scroll-margin-top: 1.5rem;
+            }
+            .work-group + .work-group {
+                margin-top: clamp(2.5rem, 5vw, 3.5rem);
+            }
+            .work-group > h3 {
+                font-size: 1.2rem; /* top of --fs-lead */
+                margin-bottom: 1.1rem;
+                padding-bottom: 0.6rem;
+                border-bottom: 1px solid var(--line);
+            }
+            /* A card title must not outrank its group heading. */
+            .work-group .feature h4 {
+                font-size: var(--fs-lead);
+            }
+
+            /* The vertical Short beside a 16:9 card. Their media heights match when
+               the columns are 256:81. */
             .feature-row {
                 display: grid;
                 gap: clamp(1.1rem, 2.5vw, 1.8rem);
@@ -713,243 +750,255 @@
                             Recent voice-over across explainers, video games,
                             campaigns, and animated shorts.
                         </p>
+                        <nav class="work-jumps" aria-label="Work categories">
+                            <a href="#explainers">Explainers &amp; narration</a>
+                            <a href="#characters">Characters &amp; animation</a>
+                        </nav>
                     </div>
-                    <article class="vcard feature">
-                        <div class="vwide">
-                            <button
-                                type="button"
-                                class="vembed-play"
-                                data-vimeo="1182027584"
-                                data-title="Origin One &amp; Talkdesk"
-                                aria-label="Play Origin One &amp; Talkdesk (Vimeo)"
-                            >
-                                <img
-                                    src="video/origin_one_talkdesk.jpg"
-                                    width="1280"
-                                    height="720"
-                                    alt=""
-                                />
-                                <span class="vplay" aria-hidden="true"
-                                    ><svg viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" /></svg
-                                ></span>
-                            </button>
-                        </div>
-                        <div class="vmeta">
-                            <span class="vtag">Explainer</span>
-                            <h3>Origin One &amp; Talkdesk</h3>
-                            <p class="vsub">
-                                Explainer narration for Origin One and Talkdesk.
-                            </p>
-                        </div>
-                    </article>
-                    <div class="feature-row">
-                        <article class="vcard vcard--short">
-                            <div class="vshort">
+                    <div class="work-group" id="explainers">
+                        <h3>Explainers &amp; narration</h3>
+                        <article class="vcard feature">
+                            <div class="vwide">
                                 <button
                                     type="button"
                                     class="vembed-play"
-                                    data-yt="Dj-RBmzLIaA"
-                                    data-title="911 Operator Talks Panicking Woman Through Macarena"
-                                    aria-label="Play 911 Operator Talks Panicking Woman Through Macarena (YouTube)"
+                                    data-vimeo="1182027584"
+                                    data-title="Origin One &amp; Talkdesk"
+                                    aria-label="Play Origin One &amp; Talkdesk (Vimeo)"
                                 >
                                     <img
-                                        src="video/macarena_911.jpg"
+                                        src="video/origin_one_talkdesk.jpg"
                                         width="1280"
                                         height="720"
                                         alt=""
-                                        loading="lazy"
                                     />
                                     <span class="vplay" aria-hidden="true"
-                                        ><svg
-                                            viewBox="0 0 24 24"
-                                            fill="currentColor"
-                                        >
+                                        ><svg viewBox="0 0 24 24" fill="currentColor">
                                             <path d="M8 5v14l11-7z" /></svg
                                     ></span>
                                 </button>
                             </div>
                             <div class="vmeta">
-                                <span class="vtag">Character VO</span>
-                                <h3>911 Operator Talks Panicking Woman Through Macarena</h3>
-                                <p class="vsub">
-                                    Character voice for The Onion&rsquo;s comedy
-                                    short.
-                                </p>
-                            </div>
-                        </article>
-                        <article class="vcard">
-                            <div class="vmedia">
-                                <video
-                                    preload="metadata"
-                                    playsinline
-                                    poster="video/no_wrong_reason.jpg"
-                                >
-                                    <source
-                                        src="video/no_wrong_reason.mp4"
-                                        type="video/mp4"
-                                    /></video
-                                ><button
-                                    type="button"
-                                    class="vplay"
-                                    aria-label="Play No Wrong Reason"
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg></button
-                                ><span class="vdur"></span>
-                            </div>
-                            <div class="vmeta">
-                                <span class="vtag">Narrator</span>
-                                <h3>No Wrong Reason</h3>
-                                <p class="vsub">
-                                    Narration for the &ldquo;No Wrong Reason&rdquo;
-                                    campaign, featuring UNITED24 ambassador Mark
-                                    Hamill.
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="work-grid">
-                        <article class="vcard">
-                            <div class="vmedia">
-                                <video
-                                    preload="metadata"
-                                    playsinline
-                                    poster="video/viaplus.jpg"
-                                >
-                                    <source
-                                        src="video/viaplus.mp4"
-                                        type="video/mp4"
-                                    /></video
-                                ><button
-                                    type="button"
-                                    class="vplay"
-                                    aria-label="Play ViaPlus"
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg></button
-                                ><span class="vdur"></span>
-                            </div>
-                            <div class="vmeta">
                                 <span class="vtag">Explainer</span>
-                                <h3>ViaPlus</h3>
+                                <h4>Origin One &amp; Talkdesk</h4>
                                 <p class="vsub">
-                                    Explainer narration for VINCI
-                                    Highways&rsquo; tolling platform.
+                                    Explainer narration for Origin One and Talkdesk.
                                 </p>
                             </div>
                         </article>
-                        <article class="vcard">
-                            <div class="vmedia">
-                                <video
-                                    preload="metadata"
-                                    playsinline
-                                    poster="video/city_legends_3.jpg"
-                                >
-                                    <source
-                                        src="video/city_legends_3.mp4"
-                                        type="video/mp4"
-                                    /></video
-                                ><button
-                                    type="button"
-                                    class="vplay"
-                                    aria-label="Play City Legends 3"
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                        aria-hidden="true"
+                        <div class="work-grid">
+                            <article class="vcard">
+                                <div class="vmedia">
+                                    <video
+                                        preload="metadata"
+                                        playsinline
+                                        poster="video/viaplus.jpg"
                                     >
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg></button
-                                ><span class="vdur"></span>
-                            </div>
-                            <div class="vmeta">
-                                <span class="vtag">Character VO</span>
-                                <h3>City Legends 3</h3>
-                                <p class="vsub">
-                                    Character voices for the hidden-object
-                                    mystery game.
-                                </p>
-                            </div>
-                        </article>
-                        <article class="vcard">
-                            <div class="vmedia">
-                                <video
-                                    preload="metadata"
-                                    playsinline
-                                    poster="video/let_it_rain.jpg"
-                                >
-                                    <source
-                                        src="video/let_it_rain.webm"
-                                        type="video/webm"
-                                    /></video
-                                ><button
-                                    type="button"
-                                    class="vplay"
-                                    aria-label="Play Let It Rain"
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                        aria-hidden="true"
+                                        <source
+                                            src="video/viaplus.mp4"
+                                            type="video/mp4"
+                                        /></video
+                                    ><button
+                                        type="button"
+                                        class="vplay"
+                                        aria-label="Play ViaPlus"
                                     >
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg></button
-                                ><span class="vdur"></span>
-                            </div>
-                            <div class="vmeta">
-                                <span class="vtag">Voice</span>
-                                <h3>Let It Rain</h3>
-                                <p class="vsub">
-                                    Voice work for the 3D animated short.
-                                </p>
-                            </div>
-                        </article>
-                        <article class="vcard">
-                            <div class="vmedia">
-                                <video
-                                    preload="metadata"
-                                    playsinline
-                                    poster="video/project_6.jpg"
-                                >
-                                    <source
-                                        src="video/project_6.mp4"
-                                        type="video/mp4"
-                                    /></video
-                                ><button
-                                    type="button"
-                                    class="vplay"
-                                    aria-label="Play Video game voice reel"
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="currentColor"
-                                        aria-hidden="true"
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg></button
+                                    ><span class="vdur"></span>
+                                </div>
+                                <div class="vmeta">
+                                    <span class="vtag">Explainer</span>
+                                    <h4>ViaPlus</h4>
+                                    <p class="vsub">
+                                        Explainer narration for VINCI
+                                        Highways&rsquo; tolling platform.
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="vcard">
+                                <div class="vmedia">
+                                    <video
+                                        preload="metadata"
+                                        playsinline
+                                        poster="video/no_wrong_reason.jpg"
                                     >
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg></button
-                                ><span class="vdur"></span>
-                            </div>
-                            <div class="vmeta">
-                                <span class="vtag">Showreel</span>
-                                <h3>Video game voice reel</h3>
-                                <p class="vsub">
-                                    Character and creature voice work across
-                                    video game projects.
-                                </p>
-                            </div>
-                        </article>
+                                        <source
+                                            src="video/no_wrong_reason.mp4"
+                                            type="video/mp4"
+                                        /></video
+                                    ><button
+                                        type="button"
+                                        class="vplay"
+                                        aria-label="Play No Wrong Reason"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg></button
+                                    ><span class="vdur"></span>
+                                </div>
+                                <div class="vmeta">
+                                    <span class="vtag">Narrator</span>
+                                    <h4>No Wrong Reason</h4>
+                                    <p class="vsub">
+                                        Narration for the &ldquo;No Wrong Reason&rdquo;
+                                        campaign, featuring UNITED24 ambassador Mark
+                                        Hamill.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="work-group" id="characters">
+                        <h3>Characters &amp; animation</h3>
+                        <div class="feature-row">
+                            <article class="vcard vcard--short">
+                                <div class="vshort">
+                                    <button
+                                        type="button"
+                                        class="vembed-play"
+                                        data-yt="Dj-RBmzLIaA"
+                                        data-title="911 Operator Talks Panicking Woman Through Macarena"
+                                        aria-label="Play 911 Operator Talks Panicking Woman Through Macarena (YouTube)"
+                                    >
+                                        <img
+                                            src="video/macarena_911.jpg"
+                                            width="1280"
+                                            height="720"
+                                            alt=""
+                                            loading="lazy"
+                                        />
+                                        <span class="vplay" aria-hidden="true"
+                                            ><svg
+                                                viewBox="0 0 24 24"
+                                                fill="currentColor"
+                                            >
+                                                <path d="M8 5v14l11-7z" /></svg
+                                        ></span>
+                                    </button>
+                                </div>
+                                <div class="vmeta">
+                                    <span class="vtag">Character VO</span>
+                                    <h4>911 Operator Talks Panicking Woman Through Macarena</h4>
+                                    <p class="vsub">
+                                        Character voice for The Onion&rsquo;s comedy
+                                        short.
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="vcard">
+                                <div class="vmedia">
+                                    <video
+                                        preload="metadata"
+                                        playsinline
+                                        poster="video/city_legends_3.jpg"
+                                    >
+                                        <source
+                                            src="video/city_legends_3.mp4"
+                                            type="video/mp4"
+                                        /></video
+                                    ><button
+                                        type="button"
+                                        class="vplay"
+                                        aria-label="Play City Legends 3"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg></button
+                                    ><span class="vdur"></span>
+                                </div>
+                                <div class="vmeta">
+                                    <span class="vtag">Character VO</span>
+                                    <h4>City Legends 3</h4>
+                                    <p class="vsub">
+                                        Character voices for the hidden-object
+                                        mystery game.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="work-grid">
+                            <article class="vcard">
+                                <div class="vmedia">
+                                    <video
+                                        preload="metadata"
+                                        playsinline
+                                        poster="video/let_it_rain.jpg"
+                                    >
+                                        <source
+                                            src="video/let_it_rain.webm"
+                                            type="video/webm"
+                                        /></video
+                                    ><button
+                                        type="button"
+                                        class="vplay"
+                                        aria-label="Play Let It Rain"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg></button
+                                    ><span class="vdur"></span>
+                                </div>
+                                <div class="vmeta">
+                                    <span class="vtag">Voice</span>
+                                    <h4>Let It Rain</h4>
+                                    <p class="vsub">
+                                        Voice work for the 3D animated short.
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="vcard">
+                                <div class="vmedia">
+                                    <video
+                                        preload="metadata"
+                                        playsinline
+                                        poster="video/project_6.jpg"
+                                    >
+                                        <source
+                                            src="video/project_6.mp4"
+                                            type="video/mp4"
+                                        /></video
+                                    ><button
+                                        type="button"
+                                        class="vplay"
+                                        aria-label="Play Video game voice reel"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg></button
+                                    ><span class="vdur"></span>
+                                </div>
+                                <div class="vmeta">
+                                    <span class="vtag">Showreel</span>
+                                    <h4>Video game voice reel</h4>
+                                    <p class="vsub">
+                                        Character and creature voice work across
+                                        video game projects.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
                     </div>
                 </div>
             </section>

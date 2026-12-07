@@ -235,11 +235,13 @@ section {
     color: color-mix(in srgb, var(--accent) 70%, var(--text));
     margin-bottom: 0.4rem;
 }
-.vcard h3 {
+.vcard h3,
+.vcard h4 {
     font-size: var(--fs-base);
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0;
+    text-wrap: balance;
 }
 .vsub {
     color: var(--muted);
@@ -262,7 +264,8 @@ section {
         justify-content: center;
         padding: clamp(1.4rem, 3.5vw, 2.6rem);
     }
-    .feature h3 {
+    .feature h3,
+    .feature h4 {
         font-size: var(--fs-h2);
     }
     .feature .vsub {
